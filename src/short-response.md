@@ -17,7 +17,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+Encapsulation is one of the 4 main pillars of (OOP). Encapsulation's purpose is to hide the details of an object because the goal is to keep that object's data ***private and inaccessible*** to only show what is necessary. Basically the object's data and properties need to be kept private. Different code only interacts with it through methods. Encapsulations main purpose is to maintain and protect the ***internal state***. It prevents outside data from interfering with inside data.
 
 ---
 
@@ -39,7 +39,19 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-Your response here...
+The purpose of a closure is to allow data to be private. Closures are created whenever you ***define a function inside another function***. They are often used for factory functions, counters, or modules.
+
+A closure is a function that remembers variables from its ***outer scope*** *parent function*, even after the ***outer function*** has finished executing. This allows the inner function to access data from the outer function that would normally be out of scope.
+
+In this example:
+
+```
+const multiplyNumsBy = (nums, multiplier) => {
+  return nums.map((num) => num * multiplier);
+};
+```
+
+the arrow function inside `.map()  (num) => num * multiplier` is the closure because it is defined inside `multiplyNumsBy` and closes over the variable `multiplier` from the outer function. Even though `.map()` calls it, it remembers `multiplier` from its **parent function**, which is the key feature of a closure.
 
 ---
 
@@ -76,4 +88,26 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-Your response here...
+The `(this)` keyword is a particular ***reference*** that to the ***object*** that is currently executing the code. It's value depends on how a function is called, not where it is defined.
+
+The `makeNoise` keyword is not working because ***arrow functions*** do not have their own `this`. The arrow function was supposed to get `this` from the outer function `makeAnimal`. Since `makeAnimal` is just a normal function using this will not point to the `animal` object. Making `this.name` + `this.species` `undefined`.
+
+The updated code snippet should be using a regular function and not an arrow function so that `this` is used correctly referring to the object calling the name.
+```
+const makeAnimal = (name, species, sound) => {
+  const animal = {
+    name: name,
+    species: species,
+    makeNoise() { // regular function
+      console.log(`${this.name} the ${this.species} says ${sound}`);
+    }
+  };
+  return animal;
+};
+
+const betty = makeAnimal('betty', 'cat', 'meow');
+betty.makeNoise(); // betty the cat says meow
+
+const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
+bugs.makeNoise()
+```
